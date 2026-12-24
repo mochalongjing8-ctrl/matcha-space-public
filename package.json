@@ -1,0 +1,20 @@
+{
+  "name": "matcha-learning-space",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui-contract": "node scripts/check-ui-contract.mjs",
+    "preview": "node scripts/serve.mjs dist",
+    "test:lab": "node scripts/verify-lab.mjs",
+    "test:lab-live": "node scripts/verify-lab.mjs --live",
+    "android": "node scripts/android-preview.mjs"
+  }
+}

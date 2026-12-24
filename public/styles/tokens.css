@@ -1,0 +1,175 @@
+/* ==========================================================================
+   抹茶学习空间 4.0 · 方案 A（瑞士国际主义海报风）× 方案 C（Teenage Engineering 精密工业风）
+   设计变量（Design Tokens）
+   默认主题：paper（暖钛砂岩纸本 + 墨黑精密结构线 + 浓抹绿 + 信号橙）
+   次选主题：noir（工业碳黑 Field Carbon）
+   ========================================================================== */
+
+:root{
+  /* —— 字体：100% 本地系统字体 + 本地预载 KaTeX_Main 典藏数学体，完全离线 —— */
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* 现代杂志标题黑体 + 雅致几何衬线（避开 Windows 老旧 SimSun 伪粗体锯齿） */
+  --font-serif:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Serif SC",sans-serif;
+  --font-math:"KaTeX_Main","Times New Roman",Georgia,serif;
+  --font-display:"Segoe UI Variable Display","SF Pro Display","Inter","Helvetica Neue",var(--font-sans);
+  --font-mono:"Cascadia Code","JetBrains Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+
+  /* —— 流式字号 —— */
+  --fs-hero:clamp(112px,14vw,210px);
+  --fs-display:clamp(40px,5.2vw,76px);
+  --fs-h1:clamp(30px,3.4vw,52px);
+  --fs-h2:clamp(20px,1.8vw,28px);
+  --fs-h3:17px;
+  --fs-body:15.5px;
+  --fs-small:13px;
+  --fs-micro:11.5px;
+
+  /* —— 间距（8pt 精密栅格）—— */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;
+
+  /* —— 精密工业微倒角（告别千篇一律的大圆角气泡） —— */
+  --r-xs:2px;--r-sm:4px;--r-md:6px;--r-lg:8px;--r-xl:10px;--r-pill:999px;
+
+  /* —— 动效 —— */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.2,1.2,.4,1);
+  --dur-1:120ms;--dur-2:190ms;--dur-3:300ms;--dur-4:420ms;
+
+  /* —— 布局 —— */
+  --sidebar-w:0px;
+  --topbar-h:54px;
+  --dock-h:60px;
+  --content-max:1420px;
+  --reading-max:780px;
+}
+
+/* ---------------- paper：瑞士暖岩 × Teenage Engineering 精密工业（默认） ---------------- */
+:root,[data-theme="paper"]{
+  color-scheme:light;
+  --bg:#efece4;              /* 暖钛砂岩底 */
+  --bg-2:#e4e0d5;            /* 金属浅灰仪表面板槽 */
+  --surface:#f8f6f0;         /* 工程图纸本 */
+  --surface-solid:#ffffff;   /* 纯白展览画片 */
+  --surface-2:#f1eee5;
+  --surface-3:#e2ded2;
+  --glass:rgba(248,246,240,.94);
+
+  --line:rgba(17,22,18,.16); /* 裸露 1px 瑞士工程网格线 */
+  --line-strong:#141915;     /* 高对比墨黑结构框线 */
+  --ink-border:#141915;
+  --rim-light:inset 0 1px 0 0 rgba(255,255,255,.9);
+
+  --text:#111612;            /* 极浓展览墨黑 */
+  --text-2:#384239;
+  --text-3:#646e65;
+  --text-invert:#f8f6f0;
+
+  --accent:#1b4d2e;          /* 复古浓抹茶绿 */
+  --accent-2:#286b41;
+  --accent-deep:#0f311c;
+  --accent-ink:#f8f6f0;
+  --accent-soft:rgba(27,77,46,.10);
+  --accent-glow:rgba(27,77,46,.22);
+
+  --signal:#ff4d15;          /* Teenage Engineering 信号橙 */
+  --signal-ink:#ffffff;
+  --signal-soft:rgba(255,77,21,.12);
+  --amber:#e59500;           /* 工业警示黄 */
+
+  --danger:#c93b2b;
+  --danger-soft:rgba(201,59,43,.09);
+  --warn:#9e5b12;
+  --warn-soft:rgba(229,149,0,.13);
+
+  /* 学科高对比编码色 */
+  --c-math:#1b4d2e;
+  --c-algebra:#4a32a8;
+  --c-code:#d9480f;
+  --c-other:#0f6e63;
+
+  /* 待整理：锁定 Neutral Grey RGB 契约 */
+  --pending-bg:#f4f5f5;
+  --pending-line:#c7cbcd;
+  --pending-pill:#e9eaeb;
+  --pending-text:#565d60;
+
+  /* 硬朗机械键帽阴影 */
+  --hard-shadow:4px 4px 0 #141915;
+  --hard-shadow-sm:2px 2px 0 #141915;
+  --shadow-1:2px 2px 0 rgba(20,25,21,.14);
+  --shadow-2:4px 4px 0 #141915;
+  --shadow-3:8px 8px 0 #141915;
+
+  --hero-a:rgba(27,77,46,.07);
+  --hero-b:rgba(255,77,21,.06);
+  --hero-c:rgba(74,50,168,.05);
+  --grid-line:rgba(17,22,18,.075);
+
+  --code-bg:#e8e4d8;
+  --img-bg:#ffffff;
+  --scrim:rgba(17,22,18,.52);
+}
+
+/* ---------------- noir：工业碳黑 Field Carbon（次选深色） ---------------- */
+[data-theme="noir"]{
+  color-scheme:dark;
+  --bg:#0b0e0c;
+  --bg-2:#111612;
+  --surface:#141a15;
+  --surface-solid:#161d17;
+  --surface-2:#1c241d;
+  --surface-3:#242e25;
+  --glass:rgba(17,22,18,.90);
+
+  --line:rgba(232,240,228,.13);
+  --line-strong:rgba(232,240,228,.45);
+  --ink-border:rgba(232,240,228,.45);
+  --rim-light:inset 0 1px 0 0 rgba(255,255,255,.08);
+
+  --text:#f0f4ee;
+  --text-2:#adb8aa;
+  --text-3:#6e7a6d;
+  --text-invert:#0b0e0c;
+
+  --accent:#9fe85b;          /* 工业高能抹茶绿 */
+  --accent-2:#76c43b;
+  --accent-deep:#294f22;
+  --accent-ink:#091105;
+  --accent-soft:rgba(159,232,91,.13);
+  --accent-glow:rgba(159,232,91,.30);
+
+  --signal:#ff5e2b;          /* 信号橙 */
+  --signal-ink:#ffffff;
+  --signal-soft:rgba(255,94,43,.16);
+  --amber:#ffb020;
+
+  --danger:#ff7b6b;
+  --danger-soft:rgba(255,123,107,.12);
+  --warn:#ffc45a;
+  --warn-soft:rgba(255,196,90,.12);
+
+  --c-math:#9fe85b;
+  --c-algebra:#b39dff;
+  --c-code:#ff8b47;
+  --c-other:#5fe3cd;
+
+  --pending-bg:#15181a;
+  --pending-line:#3a4044;
+  --pending-pill:#22272a;
+  --pending-text:#9aa3a7;
+
+  --hard-shadow:4px 4px 0 #000000;
+  --hard-shadow-sm:2px 2px 0 #000000;
+  --shadow-1:2px 2px 0 rgba(0,0,0,.6);
+  --shadow-2:4px 4px 0 #000000;
+  --shadow-3:8px 8px 0 #000000;
+
+  --hero-a:rgba(159,232,91,.10);
+  --hero-b:rgba(255,94,43,.09);
+  --hero-c:rgba(179,157,255,.08);
+  --grid-line:rgba(232,240,228,.055);
+
+  --code-bg:#0d120e;
+  --img-bg:#f4f5f1;
+  --scrim:rgba(0,0,0,.74);
+}

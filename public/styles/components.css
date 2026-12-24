@@ -1,0 +1,166 @@
+/* ==========================================================================
+   组件：Teenage Engineering 机械键帽按钮 / 瑞士工业框面板 / 表单 / 标签 / Toast
+   ========================================================================== */
+
+/* ---------------- 机械键帽按钮 ---------------- */
+.primary,.secondary,.ghost,.danger,.upload{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 18px;border-radius:var(--r-sm);font-size:13.5px;font-weight:700;white-space:nowrap;
+  border:1.5px solid var(--line-strong);
+  transition:transform 110ms var(--ease-spring),background var(--dur-1),color var(--dur-1),box-shadow 110ms var(--ease-out);
+}
+.primary{
+  color:var(--accent-ink);background:var(--accent);box-shadow:var(--hard-shadow-sm);
+}
+.primary:hover:not(:disabled){
+  transform:translate(-2px,-2px);box-shadow:var(--hard-shadow);background:var(--accent-2);
+}
+.primary:active:not(:disabled),.secondary:active:not(:disabled),.ghost:active:not(:disabled){
+  transform:translate(2px,2px);box-shadow:none;
+}
+.secondary,.upload{
+  color:var(--text);background:var(--surface-solid);box-shadow:var(--hard-shadow-sm);
+}
+.secondary:hover:not(:disabled),.upload:hover{
+  transform:translate(-2px,-2px);box-shadow:var(--hard-shadow);background:var(--surface-2);
+}
+.ghost{color:var(--text);background:transparent;border-color:var(--line-strong)}
+.ghost:hover{transform:translate(-1.5px,-1.5px);background:var(--surface-solid);box-shadow:var(--hard-shadow-sm)}
+.danger{color:var(--danger);background:var(--surface-solid);border-color:var(--danger)}
+.danger:hover{transform:translate(-1.5px,-1.5px);background:var(--danger-soft);box-shadow:2px 2px 0 var(--danger)}
+.xl{height:48px;padding:0 24px;font-size:14.5px;border-radius:var(--r-sm)}
+.icon-button{
+  display:inline-grid;place-items:center;width:34px;height:34px;font-size:20px;line-height:1;
+  color:var(--text);border-radius:var(--r-sm);border:1px solid var(--line-strong);background:var(--surface-solid);
+}
+.icon-button:hover{background:var(--text);color:var(--surface-solid)}
+.icon-button:focus-visible{outline-width:2px;outline-offset:1px}
+.text-link{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;font-weight:700;
+  color:var(--signal);padding:4px 2px;letter-spacing:.04em;
+}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.button-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+
+.upload{position:relative;cursor:pointer;width:fit-content}
+.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+
+/* ---------------- 标签与打孔徽章 ---------------- */
+.pill{
+  --pc:var(--c-math);
+  display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:var(--r-xs);
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  color:var(--pc);background:color-mix(in srgb,var(--pc) 11%,var(--surface-solid));
+  border:1px solid color-mix(in srgb,var(--pc) 45%,var(--line-strong));
+}
+.pill.purple{--pc:var(--c-algebra)}
+.pill.orange{--pc:var(--c-code)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{
+  font-family:var(--font-mono);font-size:11px;color:var(--text-2);
+  padding:2px 8px;border-radius:var(--r-xs);background:var(--bg-2);border:1px solid var(--line);
+}
+
+/* ---------------- 表单 ---------------- */
+label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2)}
+input,select,textarea{
+  display:block;width:100%;min-width:0;margin-top:7px;padding:10px 13px;
+  font-size:14.5px;color:var(--text);background:var(--surface-solid);
+  border:1.5px solid var(--line-strong);border-radius:var(--r-sm);
+  transition:border-color var(--dur-1),box-shadow var(--dur-1);
+}
+input:hover,select:hover,textarea:hover{border-color:var(--accent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-soft)}
+input::placeholder,textarea::placeholder{color:var(--text-3)}
+textarea{resize:vertical;line-height:1.8}
+select{
+  appearance:none;padding-right:36px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;
+}
+input[type=checkbox]{display:inline-block;width:auto;margin:0;accent-color:var(--signal)}
+input[type=file]{margin:0}
+input[type=date]{color-scheme:inherit}
+.check-label{display:flex;gap:10px;align-items:flex-start;line-height:1.75;margin:14px 0}
+.check-label input{margin-top:5px!important;width:auto!important}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.form-grid .full,.full{grid-column:1/-1}
+
+/* ---------------- 瑞士档案模块面板 ---------------- */
+.panel{
+  position:relative;padding:22px;border-radius:var(--r-md);
+  background:var(--surface-solid);
+  border:1.5px solid var(--line-strong);
+  box-shadow:var(--shadow-1);
+}
+.panel h3{margin-bottom:8px}
+.panel p{font-size:14px;color:var(--text-2)}
+.panel+.panel{margin-top:18px}
+
+.hint{
+  margin:18px 0;padding:13px 16px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.8;overflow-wrap:anywhere;
+  color:var(--text);background:var(--accent-soft);border:1px solid var(--accent);border-left:4px solid var(--accent);
+}
+.hint.warning,.warning{color:var(--text);background:var(--warn-soft);border-color:var(--amber);border-left:4px solid var(--amber)}
+.error{
+  padding:13px 16px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.8;
+  color:var(--danger);background:var(--danger-soft);border:1px solid var(--danger);border-left:4px solid var(--danger);
+}
+.error button{margin:10px 10px 0 0;padding:8px 14px;border:1.5px solid currentColor;border-radius:var(--r-sm)}
+
+/* ---------------- 空状态 ---------------- */
+.empty{
+  text-align:center;padding:48px 24px;border-radius:var(--r-md);
+  border:1.5px dashed var(--line-strong);background:var(--surface);
+}
+.empty.boot{border:0;background:none;color:var(--text-3);padding:30vh 0}
+.empty .empty-icon{font:700 44px/1 var(--font-math);color:var(--signal);margin-bottom:14px}
+.empty h2{margin-bottom:6px}
+.empty p{color:var(--text-2);max-width:520px;margin:10px auto 24px}
+.empty button{margin:4px}
+
+/* ---------------- Toast / 更新横幅 ---------------- */
+#toast{
+  position:fixed;left:50%;bottom:28px;z-index:300;max-width:min(620px,calc(100vw - 32px));
+  padding:11px 18px;border-radius:var(--r-sm);font-size:13px;font-weight:600;line-height:1.6;
+  color:var(--surface-solid);background:var(--text);border:1.5px solid var(--line-strong);box-shadow:var(--hard-shadow);
+  opacity:0;transform:translate(-50%,12px);pointer-events:none;
+  transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast::before{content:"";display:inline-block;width:7px;height:7px;border-radius:1px;background:var(--signal);margin-right:10px;vertical-align:middle}
+#update-banner{
+  position:fixed;right:20px;bottom:20px;z-index:250;display:flex;align-items:center;gap:12px;
+  padding:11px 14px 11px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:600;
+  color:var(--text);background:var(--surface-solid);border:1.5px solid var(--line-strong);box-shadow:var(--hard-shadow);
+}
+#update-banner button{height:30px;padding:0 12px;border-radius:var(--r-xs);color:var(--signal-ink);background:var(--signal);border:1px solid var(--line-strong);font-size:12.5px}
+
+@media (max-width:800px){
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  #update-banner{left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media (max-width:540px){
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:auto}
+  .primary,.secondary,.ghost,.danger,.upload{height:42px}
+}
+
+/* ---------------- 点击十字准星波纹反馈层（零水平溢出隔离容器） ---------------- */
+#reticle-fx-layer{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999;
+}
+.click-reticle{
+  position:fixed;width:36px;height:36px;margin:-18px 0 0 -18px;
+  border:1.5px solid var(--signal);border-radius:var(--r-xs);
+  animation:reticle-burst 380ms var(--ease-out) forwards;
+}
+.click-reticle::before,.click-reticle::after{
+  content:"";position:absolute;background:var(--signal);
+}
+.click-reticle::before{left:50%;top:-6px;bottom:-6px;width:1px;transform:translateX(-.5px)}
+.click-reticle::after{top:50%;left:-6px;right:-6px;height:1px;transform:translateY(-.5px)}
+@keyframes reticle-burst{
+  0%{transform:scale(.35) rotate(0deg);opacity:.95}
+  100%{transform:scale(1.35) rotate(45deg);opacity:0}
+}

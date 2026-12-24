@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 5,
+  "app": "MatchaSpace",
+  "cards": [],
+  "pendingSources": [],
+  "history": [],
+  "archives": [],
+  "knowledge": {
+    "schemaVersion": [],
+    "subjects": [],
+    "textbooks": [],
+    "textbookSections": [],
+    "knowledgeNodes": [],
+    "nodeTextbookMappings": [],
+    "knowledgeRelations": [],
+    "recordKnowledgeLinks": [],
+    "learningEvents": []
+  }
+}

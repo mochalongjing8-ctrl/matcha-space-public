@@ -1,0 +1,58 @@
+/* Capture and review share the editor's paper and noir tokens. */
+.capture-trigger,.cap-file,.cap-tools button:not(.primary),.cap-tags button,#cap-warnings button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 12px;
+  border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface-solid);
+  color:var(--text);font:600 13px/1.45 var(--font-sans);cursor:pointer;overflow-wrap:anywhere
+}
+.capture-trigger,.cap-tags button[data-unlink]{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.capture-trigger{margin-left:auto}
+.capture-trigger:hover,.cap-file:hover,.cap-tools button:hover,.cap-tags button:hover{border-color:var(--accent)}
+#capture{width:min(950px,96vw);border-radius:var(--r-lg);margin:auto;max-height:94dvh}
+#capture[open]{display:flex;flex-direction:column}
+#capture>header,#capture>footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line)}
+#capture h2{font-size:18px;margin:0}
+#capture>footer{border-top:1px solid var(--line);border-bottom:0}
+#cap-accept{flex:none}
+.cap-body{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px;overflow:auto;overscroll-behavior:contain}
+.cap-body>div{min-width:0}
+.cap-body .wp-field{margin-top:0}
+.cap-canvas{min-height:155px;display:grid;place-items:center;background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:var(--r-md);margin:12px 0;color:var(--text-2);font-size:14px;text-align:center}
+.cap-frame{position:relative;max-width:100%;min-width:0;line-height:0;user-select:none}
+.cap-frame img{display:block;max-width:100%;max-height:48dvh}
+.cap-cropping img{touch-action:none;cursor:crosshair}
+.cap-frame span{position:absolute;pointer-events:none;border:2px solid var(--accent);background:var(--accent-soft)}
+.cap-tools,.cap-tags,#cap-warnings,.retry-ops{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0}
+.cap-tools[hidden],.cap-tools button[hidden],.retry label[hidden],#capture [hidden]{display:none}
+.cap-body .cap-check{display:flex;gap:7px;align-items:center;font-size:14px;margin:12px 0 6px}
+#cap-attach{width:18px;height:18px;accent-color:var(--accent)}
+#capture small,#cap-message,#capture-links small,.recall-follow small{display:block;font-size:13px;line-height:1.65;color:var(--text-2)}
+#cap-warnings small{width:100%}
+#cap-warnings button{color:var(--signal);font-family:var(--font-mono)}
+#cap-warnings button.cap-uncertain,.retry-grid [aria-invalid]{color:var(--danger,#bd4141);border:2px solid currentColor}
+.cap-preview,.retry pre{background:var(--surface-2);border-radius:var(--r-sm);padding:10px;overflow:auto}
+#capture-links,.recall-follow:not(:empty){border-block:1px solid var(--line);margin:16px 0;padding:4px 0;overflow-wrap:anywhere}
+.recall-follow:not(:has(details)):not(:has(h3)):has(>div:empty:only-child){display:none}
+#capture-links summary,.recall-follow summary{cursor:pointer;padding:10px 0;color:var(--accent);font-weight:650;font-size:14px}
+#capture-picker{padding-bottom:12px}
+.recall-follow h3{font-size:15px;margin:10px 0 0}
+.retry fieldset{border:0;min-width:0;padding:0;margin:0}
+.retry label{display:grid;gap:4px;font-size:13px;color:var(--text-2);min-width:0;flex:1 1 70px}
+.retry select,.retry input{max-width:100%;min-width:0;width:100%;padding:8px}
+.retry-grid{display:grid;gap:6px}
+.retry-grid input{text-align:center}
+.retry-grid .retry-selected{box-shadow:0 0 0 2px var(--accent)}
+.retry-pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}
+.retry-pad button{background:var(--surface-2);color:var(--text);padding:2px;border:1px solid var(--line);border-radius:var(--r-sm);min-height:40px;font-size:14px;touch-action:manipulation}
+.retry-pad button:last-child{font-size:12px}
+.retry-pad button:hover{border-color:var(--accent)}
+.cap-file:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.retry [role=status]{color:var(--accent);font-size:14px;margin:8px 0}
+.retry>small{margin:12px 0}
+@media(max-width:760px){
+  .cap-body{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px}
+  #capture>header,#capture>footer{padding:9px 12px}
+  #capture>footer{flex-wrap:wrap;gap:4px}
+  #cap-accept{width:100%}
+  .cap-frame img{max-height:30dvh}
+  .cap-tools button,.cap-file,.capture-trigger{min-height:42px}
+}

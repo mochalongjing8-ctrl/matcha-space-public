@@ -1,0 +1,184 @@
+/* ==========================================================================
+   外壳：Teenage Engineering 顶部精密控制台（桌面）/ 机械底栏（手机）
+   ========================================================================== */
+
+.sidebar,.app-shell{position:relative;z-index:1}
+
+/* ---------------- 顶部精密控制台（桌面 >800px） ---------------- */
+.sidebar{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;
+  width:min(1400px,calc(100vw - 24px));height:var(--dock-h);padding:0 10px 0 12px;
+  display:flex;flex-direction:row;align-items:center;gap:10px;
+  border-radius:var(--r-md);
+  background:var(--surface-solid);
+  border:1.5px solid var(--line-strong);
+  box-shadow:var(--hard-shadow);
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 2px;flex-shrink:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;flex-shrink:0;
+  font-family:var(--font-sans);font-weight:900;font-size:17px;color:var(--accent-ink);
+  background:var(--accent);border:1.5px solid var(--line-strong);
+  box-shadow:2px 2px 0 var(--signal);
+}
+.brand-text{display:flex;flex-direction:column;font-weight:800;font-size:14px;letter-spacing:.02em;line-height:1.15;white-space:nowrap}
+.brand-text small,.workspace-label{display:none}
+
+.sidebar nav{
+  display:flex;align-items:center;gap:3px;margin:0 auto;padding:3px;
+  border-radius:var(--r-sm);background:var(--bg-2);border:1px solid var(--line-strong);
+}
+.sidebar nav button,.sidebar-subjects button,.sidebar-bottom>button{
+  position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;
+  font-size:13px;font-weight:600;color:var(--text-2);border-radius:var(--r-xs);white-space:nowrap;
+  transition:background var(--dur-1),color var(--dur-1),transform var(--dur-1);
+}
+.sidebar nav button em{font-style:normal}
+.sidebar nav button:hover,.sidebar-subjects button:hover,.sidebar-bottom>button:hover{
+  color:var(--text);background:var(--surface-solid);
+}
+.sidebar nav button.active{
+  color:var(--surface-solid);background:var(--text);
+  box-shadow:inset 0 -2px 0 var(--signal);
+}
+[data-theme="noir"] .sidebar nav button.active{
+  color:var(--accent-ink);background:var(--accent);box-shadow:inset 0 -2px 0 var(--signal);
+}
+.sidebar nav button.active .nav-icon{color:var(--signal)}
+[data-theme="noir"] .sidebar nav button.active .nav-icon{color:var(--accent-ink)}
+.nav-icon{width:16px;height:16px;font-size:16px}
+.sidebar nav b{
+  min-width:19px;padding:0 5px;border-radius:var(--r-xs);text-align:center;
+  font:700 10.5px/1.65 var(--font-mono);color:var(--text-2);background:var(--surface-solid);
+  border:1px solid var(--line);
+}
+.sidebar nav button.active b{color:var(--text);background:var(--surface-solid);border-color:transparent}
+.sidebar nav button[data-view="review"] b:not(:empty):not([data-zero]){
+  color:var(--signal-ink);background:var(--signal);border-color:var(--line-strong);
+}
+.sidebar nav .mobile-settings{display:none}
+
+/* 学科快捷按键（宽屏显示） */
+.sidebar-subjects{
+  display:flex;align-items:center;gap:2px;padding:0 8px;
+  border-left:1px solid var(--line);border-right:1px solid var(--line);
+}
+.sidebar-subjects button{padding:5px 9px;font-size:12px;font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:1px;flex-shrink:0;border:1px solid var(--line-strong)}
+.dot.math{background:var(--c-math)}
+.dot.algebra{background:var(--c-algebra)}
+.dot.code{background:var(--c-code)}
+
+.sidebar-bottom{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.local-note{display:none}
+.sidebar-bottom>button{
+  padding:6px 11px;font-size:12.5px;border:1px solid var(--line-strong);background:var(--surface-2);
+}
+.sidebar-bottom>button:hover{background:var(--text);color:var(--surface-solid)}
+.status-dot{width:7px;height:7px;border-radius:1px;flex-shrink:0;background:var(--signal)}
+
+/* ---------------- 主工作画布 ---------------- */
+.app-shell{margin-left:0;padding-top:calc(var(--dock-h) + 18px);min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  width:100%;max-width:var(--content-max);margin:0 auto;height:var(--topbar-h);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:0 clamp(16px,3vw,40px);
+  border-bottom:1px solid var(--line);
+}
+#breadcrumb{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--text-2);
+  letter-spacing:.08em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.header-tools{display:flex;align-items:center;gap:8px;min-width:0}
+#connection{
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:var(--r-sm);
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--text);
+  background:var(--surface-solid);border:1px solid var(--line-strong);white-space:nowrap;
+}
+#connection::before{content:"";width:7px;height:7px;border-radius:1px;background:var(--accent)}
+.palette-trigger{
+  display:flex;align-items:center;gap:8px;height:34px;padding:0 9px 0 11px;min-width:200px;
+  border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--text-2);
+  font-size:12.5px;border-radius:var(--r-sm);box-shadow:var(--hard-shadow-sm);
+  transition:transform var(--dur-1),border-color var(--dur-1);
+}
+.palette-trigger:hover{transform:translate(-1px,-1px);border-color:var(--signal);color:var(--text)}
+.palette-trigger kbd{margin-left:auto}
+#add{
+  display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-sm);height:34px;padding:0 14px;
+  background:var(--signal);color:var(--signal-ink);border:1.5px solid var(--line-strong);
+  box-shadow:var(--hard-shadow-sm);font-weight:700;
+}
+#add:hover:not(:disabled){background:var(--text);color:var(--surface-solid)}
+
+main{position:relative;flex:1;width:100%;max-width:var(--content-max);margin:0 auto;padding:18px clamp(16px,3vw,40px) 72px}
+main:focus{outline:none}
+.footbar{
+  width:100%;max-width:var(--content-max);margin:0 auto;
+  display:flex;justify-content:space-between;gap:16px;padding:18px clamp(16px,3vw,40px);
+  border-top:1.5px solid var(--line-strong);background:var(--surface);
+  font-family:var(--font-mono);font-size:11.5px;color:var(--text-2);
+}
+
+/* ---------------- 801–1280：紧凑控制台 ---------------- */
+@media (max-width:1280px){
+  .sidebar-subjects{display:none}
+  .brand-text{display:none}
+  .palette-trigger{min-width:0}
+  .palette-trigger .palette-label{display:none}
+}
+
+/* ---------------- ≤800：底部机械控制台 ---------------- */
+@media (max-width:800px){
+  .sidebar{
+    inset:auto 10px calc(8px + env(safe-area-inset-bottom)) 10px;left:10px;transform:none;
+    width:auto;height:auto;padding:5px 6px;border-radius:var(--r-md);
+    box-shadow:var(--shadow-3);
+  }
+  .brand,.sidebar-bottom{display:none}
+  .sidebar nav{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;
+    padding:0;background:transparent;border:0;margin:0;
+  }
+  .sidebar nav .mobile-settings{display:flex}
+  .sidebar nav button{flex-direction:column;gap:2px;padding:7px 2px 5px;font-size:11px;justify-content:center;border-radius:var(--r-sm);min-width:0;overflow:hidden}
+  .sidebar nav button em{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .sidebar nav button.active{background:var(--text);color:var(--surface-solid);box-shadow:inset 0 -2px 0 var(--signal)}
+  .sidebar nav b{position:absolute;top:2px;right:4px;min-width:16px;padding:0 4px;font-size:10px}
+  .app-shell{padding-top:0;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .topbar{
+    position:sticky;top:0;z-index:15;padding:0 14px;height:52px;
+    background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1.5px solid var(--line-strong);
+  }
+  #connection,.palette-trigger kbd{display:none}
+  .palette-trigger{height:34px;padding:0 10px;box-shadow:none}
+  #add{
+    position:fixed;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:25;
+    width:50px;height:50px;padding:0;justify-content:center;border-radius:var(--r-md);font-size:22px;
+    box-shadow:var(--hard-shadow);
+  }
+  #add .add-label{display:none}
+  main{padding:14px 14px 40px}
+  .footbar{flex-direction:column;gap:4px;padding:14px}
+}
+@media (max-width:400px){
+  #breadcrumb{font-size:10.5px}
+  .header-tools{gap:6px}
+  .sidebar nav button{font-size:10px;padding:6px 1px 4px}
+  .sidebar nav b{right:calc(50% - 19px)}
+}
+
+/* ---------------- Phase 4.1 分区切换条（学习：知识网络 / 知识索引 / 解题工作台） ---------------- */
+.section-tabs{
+  display:flex;gap:3px;width:max-content;max-width:100%;margin:0 0 14px;padding:3px;overflow-x:auto;
+  border-radius:var(--r-sm);background:var(--bg-2);border:1px solid var(--line-strong);
+}
+.section-tabs button{
+  padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--text-2);border-radius:var(--r-xs);white-space:nowrap;
+}
+.section-tabs button:hover{color:var(--text);background:var(--surface-solid)}
+.section-tabs button.active{color:var(--surface-solid);background:var(--text);box-shadow:inset 0 -2px 0 var(--signal)}
+body:has(#matcha-lab.ml-exam) .section-tabs{display:none}
+@media (max-width:800px){body:has(#matcha-lab.ml-solving) .section-tabs{display:none}}

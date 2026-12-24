@@ -1,0 +1,89 @@
+button.lab-entry{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--accent);color:var(--accent-ink);padding:15px 20px;width:100%;margin:0 0 16px;border:0;text-align:left;height:auto;white-space:normal}
+.lab-entry strong{font-size:19px}.lab-entry span{font-size:13px}
+#matcha-lab{max-width:1120px;margin:auto;font:15px/1.65 var(--font-sans);color:var(--text);overflow-wrap:anywhere;--warn:#b63520}
+[data-theme=noir] #matcha-lab{--warn:#ff987a}
+#matcha-lab :is(h1,h3,p,pre){margin:0 0 10px}
+#matcha-lab h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.04em}
+#matcha-lab h3{font-size:17px}
+#matcha-lab small,#matcha-lab label,#matcha-lab p{font-size:13px;color:var(--text-2)}
+#matcha-lab label{display:block;margin:7px 0}
+#matcha-lab fieldset{border:none;min-width:0;margin:0;padding:0}
+#matcha-lab :is(button,.ml-file){display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:41px;height:auto;padding:8px 14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;font:600 14px/1.45 var(--font-sans);white-space:normal;max-width:100%;margin:0}
+#matcha-lab :is(button:hover,.ml-file:hover,button.active){background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+#matcha-lab button.ml-go{color:var(--accent-ink);background:var(--accent);padding:12px 22px}
+#matcha-lab button:disabled{opacity:.55;cursor:default}
+#matcha-lab :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea){display:block;font-size:16px;max-width:100%;width:100%;min-width:0;margin-top:4px;padding:10px;border-radius:7px;background:var(--surface-solid);border:1px solid var(--line);color:var(--text)}
+#matcha-lab :is(input[type=checkbox],input[type=radio]){width:18px;height:18px;vertical-align:middle}
+#matcha-lab textarea{resize:vertical;min-height:66px}
+.ml-top,.ml-flex,.ml-modes{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.ml-top{justify-content:space-between}.ml-modes small{margin-left:auto}
+.ml-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start;gap:18px}
+#matcha-lab :is(section,details){background:var(--surface);border:1px solid var(--line);padding:clamp(14px,2vw,25px);border-radius:15px;min-width:0}
+#matcha-lab details{margin:10px 0}#matcha-lab summary{cursor:pointer}
+.ml-rail{min-width:0;display:grid;gap:12px}.ml-kicker{font-weight:700;color:var(--accent);margin-bottom:15px}
+.ml-matrix{display:table;margin:12px auto 20px;border-inline:2px solid var(--text);border-radius:6px;padding:4px;max-width:100%;table-layout:fixed;width:min(350px,100%)}
+.ml-matrix div{display:table-row}.ml-matrix :is(b,small){display:table-cell;font:20px/1.6 var(--font-mono);text-align:center;vertical-align:middle}
+.ml-op{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#ml-expression,.ml-note{margin:10px 0;background:var(--accent-soft);padding:12px;border-radius:9px;color:var(--accent)}
+#ml-expression{font:600 17px var(--font-mono);text-align:center}
+.ml-grid,.ml-pad{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:6px}
+.ml-grid{margin:12px 0}
+#matcha-lab .ml-grid input.ml-cell{text-align:center;font:19px var(--font-mono);padding:9px 1px;margin:0;height:48px}
+#matcha-lab .ml-pad button{background:var(--surface-solid);font:600 18px var(--font-mono);padding:5px;min-height:46px}
+#matcha-lab .ml-pad button:hover{background:var(--accent-soft)}
+#matcha-lab .ml-selected{outline:2px solid var(--accent);outline-offset:-2px}
+#matcha-lab .ml-grid input.ml-warn,#matcha-lab .bad,#matcha-lab .ml-alert{border:2px solid var(--warn);color:var(--warn)}
+.ml-notice:not(:empty),#matcha-lab .ml-alert{padding:8px;margin-bottom:9px;color:var(--warn)}
+.ml-log button{width:100%;margin-bottom:4px!important}
+.ml-photo{overflow:auto;position:relative;max-height:330px;margin:10px 0}.ml-photo img{display:block;width:100%}.ml-photo.zoom img{width:160%;max-width:none}
+.ml-rect{position:absolute;border:2px solid var(--signal);background:#ffffff23;pointer-events:none}
+.ml-question,#matcha-lab pre{white-space:pre-wrap;max-height:250px;overflow:auto}
+#matcha-lab pre{padding:10px;background:var(--bg-2)}
+#matcha-lab canvas{max-width:100%;border:1px solid var(--line);touch-action:none;background:white}
+@media(max-width:760px){
+.ml-layout{grid-template-columns:100%;gap:10px}.ml-modes small{margin-left:0}
+#matcha-lab .ml-op :is(select,input){padding:7px 1px;font-size:14px;height:38px}
+#matcha-lab :is(button,.ml-file){padding:7px 9px;font-size:13px}
+#matcha-lab .ml-pad button{min-height:40px}
+.ml-top,.ml-flex,.ml-modes,.ml-kicker{margin-bottom:8px}
+#matcha-lab .ml-op{grid-template-columns:1.2fr 1fr 1fr .9fr}
+#matcha-lab .ml-grid input.ml-cell{height:41px}
+.ml-matrix{margin:7px auto}
+}
+/* Small screen: put the input pad directly beside its target and keep the bottom row clear. */
+.ml-mobile-keys:empty{display:none}
+#matcha-lab .ml-mobile-keys .ml-keyboard{padding:0;border:0;margin:10px 0 13px}
+#matcha-lab .ml-mobile-keys .ml-kicker{display:none}
+#matcha-lab .ml-pad button:nth-child(4n),#matcha-lab .ml-pad button:nth-child(13),#matcha-lab .ml-pad button:nth-child(15){background:var(--accent-soft);color:var(--accent)}
+#matcha-lab .ml-pad button:active{background:var(--accent);color:var(--accent-ink)}
+#matcha-lab .ml-grid:focus-within{scroll-margin:75px 0 160px}
+#matcha-lab .ml-grid input.ml-cell{scroll-margin-block:110px 260px}
+#matcha-lab .ml-warn{background:color-mix(in srgb,var(--warn) 9%,var(--surface-solid))!important}
+#matcha-lab #preview{overflow:auto}
+#matcha-lab .ml-keyboard .ml-flex{justify-content:space-between}
+#matcha-lab .ml-question:empty{display:none}
+body:has(#matcha-lab.ml-exam) :is(.sidebar,#palette-open,#add){display:none}
+@media(max-width:800px){
+  body:has(#matcha-lab) #add{display:none}
+  body:has(#matcha-lab.ml-solving) .sidebar{display:none}
+  body:has(#matcha-lab.ml-solving) .app-shell{padding-bottom:10px}
+  #matcha-lab.ml-solving .ml-top small,#matcha-lab.ml-solving .ml-modes small{display:none}
+  #matcha-lab.ml-solving .ml-top h1{font-size:19px;margin:0}
+  #matcha-lab.ml-solving .ml-top .ml-flex{margin:0}
+  #matcha-lab.ml-solving .ml-top button{font-size:12px;padding:6px 7px;min-height:35px}
+  #matcha-lab .ml-mobile-keys button{min-height:34px}
+  #matcha-lab .ml-pad button{min-height:42px}
+  #matcha-lab .ml-modes{display:grid;grid-template-columns:repeat(3,1fr)}
+  #matcha-lab .ml-modes small{grid-column:1/-1}
+  #matcha-lab .ml-modes button{min-height:36px}
+  #matcha-lab .ml-modes button.active{background:var(--accent);color:var(--accent-ink)}
+  #matcha-lab .ml-paper{padding:12px}
+  #matcha-lab .ml-matrix b{font-size:17px}
+  #matcha-lab .ml-question{font-size:14px}
+  #matcha-lab.ml-solving .ml-paper>.ml-kicker{float:left;margin-right:12px}
+  #matcha-lab #ml-expression{margin:3px 0;padding:7px}
+  #matcha-lab .ml-grid{margin:8px 0}
+  #matcha-lab .ml-flex{gap:5px}
+  #matcha-lab .ml-op label{margin-block:4px}
+  #matcha-lab :is(.ml-flex,.ml-paper) button.ml-go{padding:10px 16px}
+}

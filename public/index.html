@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f0ea">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="本地优先的个人错题与复习空间，高数、线代和 C 语言，离线也能安心学习。">
+<title>抹茶学习空间</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<!-- 主题在首帧前应用，避免闪烁；仅读取界面偏好，不涉及学习数据 -->
+<script>try{var t=localStorage.getItem('matcha-theme-v4');if(t==='paper'||t==='noir')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="./vendor/katex.min.css">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./styles/lab.css">
+<link rel="stylesheet" href="./styles/writing.css">
+<link rel="stylesheet" href="./styles/capture.css">
+<link rel="stylesheet" href="./styles/constructivist.css">
+<script defer src="./vendor/katex.min.js"></script>
+<script type="module" src="./src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+
+<!-- ============ 侧边导航（桌面）/ 底部标签栏（手机） ============ -->
+<aside class="sidebar">
+  <a class="brand" href="#home" aria-label="抹茶学习空间 · 回到今日">
+    <span class="brand-mark" aria-hidden="true">抹</span>
+    <span class="brand-text">抹茶学习空间<small>把不懂，慢慢变成懂。</small></span>
+  </a>
+  <div class="workspace-label">我的学习空间</div>
+  <!-- Phase 4.1 五入口：今日、学习、收录、练习、我的。data-view 仍指向原有视图，子页面在主区分区条切换 -->
+  <nav aria-label="主导航">
+    <button data-view="home" data-nav-entry="today"><span class="nav-icon" data-icon="home"></span><em>今日</em></button>
+    <button data-view="network" data-nav-entry="study"><span class="nav-icon" data-icon="atlas"></span><em>学习</em></button>
+    <button data-view="library" data-nav-entry="capture"><span class="nav-icon" data-icon="library"></span><em>收录</em><b id="nav-count">0</b></button>
+    <button data-view="review" data-nav-entry="practice"><span class="nav-icon" data-icon="review"></span><em>练习</em><b id="nav-due">0</b></button>
+    <button data-view="settings" data-nav-entry="me" class="mobile-settings"><span class="nav-icon" data-icon="settings"></span><em>我的</em></button>
+  </nav>
+  <div class="sidebar-subjects">
+    <div class="workspace-label">学科笔记本</div>
+    <button data-subject="高等数学"><i class="dot math"></i>高等数学</button>
+    <button data-subject="线性代数"><i class="dot algebra"></i>线性代数</button>
+    <button data-subject="C语言"><i class="dot code"></i>C 语言</button>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="local-note"><span class="status-dot"></span><div id="storage-state">保存在此设备<small>每一点进步，都有迹可循。</small></div></div>
+    <button data-view="settings" data-nav-entry="me"><span class="nav-icon" data-icon="settings"></span>我的</button>
+  </div>
+</aside>
+
+<!-- ============ 主区域 ============ -->
+<div class="app-shell">
+  <header class="topbar">
+    <div id="breadcrumb">我的空间 / 今日</div>
+    <div class="header-tools">
+      <button id="palette-open" class="palette-trigger" type="button" aria-label="搜索或跳转（Ctrl K）"><span data-icon="search"></span><span class="palette-label">搜索或跳转</span><kbd>Ctrl K</kbd></button>
+      <span id="connection" role="status">本地模式</span>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色 / 浅色主题"><span data-icon="theme"></span></button>
+      <button id="install" hidden>安装应用</button>
+      <button id="add" class="primary" aria-label="收录记录，写题或记错题"><span data-icon="plus"></span><span class="add-label">收录</span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><div class="empty boot">正在翻开你的学习空间…</div></main>
+  <footer class="footbar"><span>慢慢来，每一步都算数。</span><span id="offline-state">本地自动保存 · 云同步未配置</span></footer>
+</div>
+
+<!-- ============ 阅读面板 / 沉浸复习 ============ -->
+<dialog id="detail" class="detail-dialog" aria-label="学习卡片"><div id="detail-body"></div></dialog>
+
+<!-- ============ 全屏编辑工作台 ============ -->
+<dialog id="editor" class="editor-dialog" aria-labelledby="editor-heading">
+  <div class="dialog-top editor-top">
+    <div><small>学习工作台</small><h2 id="editor-heading">收录一道错题</h2></div>
+    <p class="muted editor-tip">保留当时的思路，再把每一步想明白。输入会自动保存在这台设备。</p>
+    <button id="close-editor" aria-label="保存并关闭编辑器" class="icon-button" type="button">×</button>
+  </div>
+  <div class="editor-layout">
+    <nav class="editor-nav" aria-label="编辑分组">
+      <button type="button" data-jump="ed-basic"><i>01</i>基本信息</button>
+      <button type="button" data-jump="ed-problem"><i>02</i>原题材料</button>
+      <button type="button" data-jump="ed-thinking"><i>03</i>我的思路</button>
+      <button type="button" data-jump="ed-solution"><i>04</i>解析与复习</button>
+      <button type="button" data-jump="ed-extend"><i>05</i>拓展与来源</button>
+    </nav>
+    <form id="edit-form">
+      <section id="ed-basic" class="ed-group">
+        <h3><i>01</i>基本信息</h3>
+        <div class="form-grid">
+          <label class="full">题目标题<input name="title" maxlength="200" required></label>
+          <label>记录分类（整理后请选择正式分类）<select name="recordType"></select></label>
+          <label>内容完整性<select name="contentStatus"></select></label>
+          <label>学科<select name="subject"></select></label>
+          <label>章节<input name="chapter" maxlength="1000" placeholder="例如：导数与微分"></label>
+          <label>掌握状态<select name="status"></select></label>
+          <label>下次复习<input name="nextReview" type="date" required></label>
+        </div>
+      </section>
+      <section id="ed-problem" class="ed-group">
+        <h3><i>02</i>原题材料<button type="button" id="capture-open" class="capture-trigger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>拍照录题</button></h3>
+        <label>完整题干<textarea name="statement" rows="5" placeholder="直接写题目，或用学科键盘插入公式与代码"></textarea></label>
+        <label class="upload">＋ 添加题目 / 手写图片<input id="image-input" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif"></label>
+        <small class="muted">每张 2 MB 以内，每题最多 10 张、共 5 MB。图片随 JSON 一起备份。</small>
+        <div id="edit-images" class="images"></div>
+        <details id="capture-links"><summary>关联知识点<span id="capture-count"></span></summary><div id="capture-picker"></div></details>
+      </section>
+      <section id="ed-thinking" class="ed-group">
+        <h3><i>03</i>我的思路</h3>
+        <div class="form-grid">
+          <label>我的原始作答 / 原始疑问<textarea name="originalAnswer" rows="5" placeholder="保留最初的答案和解题过程"></textarea></label>
+          <label>错误原因 / 不会的原因 / 困惑点<textarea name="errorReason" rows="5" placeholder="是哪一步出了问题，为什么？"></textarea></label>
+        </div>
+      </section>
+      <section id="ed-solution" class="ed-group">
+        <h3><i>04</i>解析与复习</h3>
+        <label>详细逐步解析<textarea name="analysis" rows="10" placeholder="写下订正步骤，可用学科键盘补充公式"></textarea></label>
+        <label>复习建议<textarea name="reviewAdvice" rows="3" placeholder="下次如何检查是否真正理解"></textarea></label>
+        <div class="form-grid">
+          <label>易错提醒<textarea name="pitfalls" rows="3"></textarea></label>
+          <label>举一反三<textarea name="variation" rows="3"></textarea></label>
+        </div>
+      </section>
+      <section id="ed-extend" class="ed-group">
+        <h3><i>05</i>拓展与来源</h3>
+        <div class="form-grid">
+          <label>知识点<input name="points" placeholder="用中文逗号或英文逗号分隔" maxlength="5000"></label>
+          <label>前置知识<input name="prerequisites" maxlength="5000" placeholder="用逗号分隔"></label>
+          <label class="full">资料来源<input name="source" maxlength="1000" placeholder="例如教材页码或对话出处"></label>
+          <label class="full">来源与待核实范围<textarea name="sourceLimitations" rows="3" placeholder="说明哪些是原始记录，哪些仍需核对"></textarea></label>
+        </div>
+      </section>
+      <button type="button" id="finish-organization" class="secondary finish-organization" hidden>完成整理，转为所选正式分类</button>
+      <div class="editor-bottom">
+        <span id="save-state" role="status">尚未编辑</span>
+        <span class="editor-keys"><kbd>Ctrl S</kbd> 立即保存 · <kbd>Ctrl Enter</kbd> 完成</span>
+        <button class="primary" type="submit">完成并关闭</button>
+      </div>
+    </form>
+    <aside class="editor-preview" aria-label="排版预览">
+      <div class="preview-head"><span>实时预览</span><button type="button" id="preview-edit" class="secondary">预览公式与排版</button></div>
+      <div id="edit-preview"></div>
+    </aside>
+  </div>
+</dialog>
+
+<dialog id="capture" aria-labelledby="capture-heading"></dialog>
+
+<!-- ============ 命令面板（palette.js 负责） ============ -->
+<dialog id="palette" class="palette-dialog" aria-label="命令面板"></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="update-banner" hidden>新版本已就绪。<button id="apply-update">保存后更新</button></div>
+<noscript>请启用 JavaScript，才能使用本地保存和离线错题本。</noscript>
+</body>
+</html>

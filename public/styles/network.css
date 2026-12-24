@@ -1,0 +1,893 @@
+/* ==========================================================================
+   Phase 2 知识网络视图样式（严格隔离在 .network-page 与 .record-knowledge-panel 内）
+   严格延续 4.0 方案 A（瑞士网格海报）× 方案 C（TE 精密工业）视觉变量
+   ========================================================================== */
+
+.network-page{display:flex;flex-direction:column;gap:20px;min-width:0;max-width:100%}
+
+.nk-tabs{
+  display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:var(--r-sm);
+  background:var(--surface);border:1.5px solid var(--line-strong);box-shadow:var(--hard-shadow-sm);
+}
+.nk-tabs button{
+  height:36px;padding:0 14px;border-radius:var(--r-xs);font-size:13px;font-weight:700;
+  color:var(--text-2);background:transparent;border:1px solid transparent;
+  transition:background var(--dur-1),color var(--dur-1),transform var(--dur-1);
+}
+.nk-tabs button:hover{color:var(--text);background:var(--surface-2)}
+.nk-tabs button.active{
+  color:var(--surface-solid);background:var(--text);border-color:var(--line-strong);
+  box-shadow:inset 0 -2px 0 var(--signal);
+}
+[data-theme="noir"] .nk-tabs button.active{color:var(--accent-ink);background:var(--accent)}
+
+.nk-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;
+  border-radius:var(--r-sm);background:var(--surface);border:1.5px solid var(--line-strong);
+}
+.nk-toolbar label{display:inline-flex;align-items:center;gap:8px;margin:0;font-family:var(--font-mono);font-size:12px}
+.nk-toolbar input{margin-top:0;height:36px;padding:0 11px;width:auto;min-width:150px}
+.nk-toolbar select{margin-top:0;height:36px;padding:0 34px 0 11px;width:auto;min-width:140px}
+.nk-toolbar input[type="search"]{flex:1;min-width:200px}
+
+.nk-grid{
+  display:grid;grid-template-columns:minmax(290px,380px) minmax(0,1fr);gap:20px;align-items:start;
+}
+.nk-grid-3{
+  display:grid;grid-template-columns:minmax(240px,290px) minmax(260px,330px) minmax(0,1fr);gap:18px;align-items:start;
+}
+.nk-col{min-width:0;display:flex;flex-direction:column;gap:14px}
+
+.nk-panel-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);
+}
+.nk-panel-head h3{margin:0;font-size:16px;font-weight:800}
+.nk-mini-btn{
+  min-height:30px;padding:5px 10px;border-radius:var(--r-xs);font-size:12px;font-weight:700;line-height:1.3;
+  border:1.5px solid var(--line-strong);background:var(--surface-solid);color:var(--text);
+}
+.nk-mini-btn:hover:not(:disabled){background:var(--text);color:var(--surface-solid)}
+.nk-mini-btn.primary-mini{background:var(--accent);color:var(--accent-ink)}
+.nk-mini-btn.danger-mini{border-color:var(--danger);color:var(--danger)}
+.nk-mini-btn.danger-mini:hover:not(:disabled){background:var(--danger);color:#fff}
+
+.nk-list{display:flex;flex-direction:column;gap:8px}
+.nk-item{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:11px 13px;
+  text-align:left;border-radius:var(--r-sm);background:var(--surface);
+  border:1.5px solid var(--line-strong);box-shadow:var(--hard-shadow-sm);
+  transition:transform var(--dur-1),background var(--dur-1),border-color var(--dur-1);
+}
+.nk-item:hover{transform:translate(-1px,-1px);background:var(--surface-solid);border-color:var(--accent)}
+.nk-item.selected{
+  background:var(--surface-solid);border-color:var(--signal);
+  box-shadow:3px 3px 0 var(--signal);
+}
+.nk-item-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+.nk-item-title{font-size:14.5px;font-weight:800;color:var(--text);overflow-wrap:anywhere}
+.nk-item-meta{font-family:var(--font-mono);font-size:11px;color:var(--text-3);overflow-wrap:anywhere}
+
+.nk-tree-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:var(--r-xs);border:1px solid var(--line-strong);
+  background:var(--surface);margin-left:calc(var(--depth,0) * 16px);
+}
+.nk-tree-row.selected{border-color:var(--signal);background:var(--surface-solid);box-shadow:2px 2px 0 var(--signal)}
+.nk-tree-select{
+  flex:1;min-width:0;text-align:left;display:flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:700;color:var(--text);
+}
+.nk-sec-code{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;padding:2px 6px;
+  border-radius:var(--r-xs);background:var(--bg-2);border:1px solid var(--line-strong);color:var(--signal);
+  flex-shrink:0;
+}
+
+.nk-badge{
+  display:inline-flex;align-items:center;padding:2px 7px;border-radius:var(--r-xs);
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text-2);
+}
+.nk-badge.is-pending{background:var(--warn-soft);border-color:var(--amber);color:var(--warn)}
+.nk-badge.is-confirmed{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.nk-badge.is-readonly{background:var(--bg-2);border-style:dashed;color:var(--text-2)}
+.nk-badge.is-signal{background:var(--signal-soft);border-color:var(--signal);color:var(--signal)}
+
+.nk-pagination{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding-top:10px;margin-top:8px;border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:12px;color:var(--text-2);
+}
+
+.nk-detail-card{
+  display:flex;flex-direction:column;gap:18px;min-width:0;
+  scroll-margin-top:76px;scroll-margin-bottom:84px;
+}
+.network-page #nk-node-detail:focus,
+.network-page #tb-section-lecture:focus,
+.network-page #nk-node-content:focus{outline:none}
+.network-page #nk-node-detail:focus-visible,
+.network-page #tb-section-lecture:focus-visible,
+.network-page #nk-node-content:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.nk-detail-header{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding-bottom:14px;border-bottom:1.5px solid var(--line-strong);
+}
+.nk-detail-header h2{margin:4px 0 0;font-size:clamp(22px,2.2vw,28px);font-weight:900;overflow-wrap:anywhere}
+.nk-action-group{display:flex;flex-wrap:wrap;gap:8px}
+
+.nk-subbox{
+  padding:14px 16px;border-radius:var(--r-sm);background:var(--surface);
+  border:1.5px solid var(--line-strong);
+}
+.nk-subbox h4{
+  margin:0 0 10px;font-family:var(--font-mono);font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);
+  display:flex;align-items:center;gap:8px;
+}
+.nk-subbox h4::before{content:"";width:4px;height:12px;background:var(--signal)}
+
+.nk-row{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--r-xs);background:var(--surface-solid);border:1px solid var(--line);
+}
+.nk-row+.nk-row{margin-top:7px}
+.nk-row-main{min-width:0;flex:1}
+.nk-row-main strong{font-size:13.5px;overflow-wrap:anywhere}
+.nk-row-main small{display:block;font-family:var(--font-mono);font-size:11px;color:var(--text-3);margin-top:2px;overflow-wrap:anywhere}
+
+.nk-form{
+  padding:16px 18px;border-radius:var(--r-sm);background:var(--surface-solid);
+  border:1.5px solid var(--line-strong);box-shadow:var(--hard-shadow);
+  display:flex;flex-direction:column;gap:12px;
+}
+.nk-save-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding-top:10px;border-top:1px solid var(--line);
+}
+.nk-save-status{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-2)}
+.nk-save-status.is-error{color:var(--danger)}
+.nk-save-status.is-saved{color:var(--accent)}
+
+.nk-rel-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nk-rich-block{padding:12px 14px;border-radius:var(--r-xs);background:var(--surface-solid);border:1px solid var(--line)}
+.nk-rich-block+.nk-rich-block{margin-top:8px}
+
+/* 学习记录抽屉里的知识关联分区 */
+.record-knowledge-panel{
+  margin:22px 0;padding:16px 18px;border-radius:var(--r-sm);
+  background:var(--surface-solid);border:1.5px solid var(--line-strong);
+}
+.record-knowledge-panel h3{
+  display:flex;align-items:center;gap:8px;margin:0 0 12px;
+  font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--text-2);
+}
+.record-knowledge-panel h3::before{content:"";width:4px;height:13px;background:var(--signal)}
+.rk-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.rk-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-top:10px}
+.rk-add-grid .rk-full{grid-column:1/-1}
+
+@media (min-width:861px){
+  .network-page .nk-logic-sidebar{
+    position:sticky;top:76px;max-height:calc(100vh - 96px);
+    display:flex;flex-direction:column;
+  }
+  .network-page .nk-logic-sidebar #nk-node-list{
+    flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px;
+  }
+}
+@media (max-width:1100px){
+  .nk-grid-3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .nk-grid{grid-template-columns:minmax(0,1fr)}
+  .nk-rel-groups{grid-template-columns:minmax(0,1fr)}
+  .network-page .nk-logic-sidebar #nk-node-list{
+    max-height:280px;overflow-y:auto;padding-right:4px;
+  }
+}
+@media (max-width:540px){
+  .nk-toolbar select,.nk-toolbar input{width:100%;min-width:0}
+  .rk-add-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ==========================================================================
+   Phase 2.2 可视化知识图谱与列表替代视图（严格限定 .network-page 内）
+   ========================================================================== */
+
+.network-page .nk-graph-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;
+  border-radius:var(--r-sm);background:var(--surface);border:1.5px solid var(--line-strong);
+  box-shadow:var(--hard-shadow-sm);
+}
+.network-page .nk-graph-toolbar label{
+  display:inline-flex;align-items:center;gap:6px;margin:0;
+  font-family:var(--font-mono);font-size:12px;color:var(--text-2);
+}
+.network-page .nk-graph-toolbar select{
+  margin-top:0;height:34px;padding:0 32px 0 10px;width:auto;min-width:118px;
+}
+.network-page .nk-graph-toolbar input[type="search"]{
+  margin-top:0;height:34px;padding:0 11px;flex:1 1 230px;min-width:210px;
+}
+.network-page .nk-graph-rel-checks{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;
+  padding-top:6px;border-top:1px dashed var(--line);
+}
+.network-page .nk-rel-chip{
+  display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 9px;
+  border-radius:var(--r-xs);background:var(--surface-solid);border:1px solid var(--line-strong);
+  font-size:12px;font-weight:600;cursor:pointer;
+}
+.network-page .nk-rel-chip input{margin:0;width:auto;height:auto}
+.network-page .nk-weak-chip{border-color:var(--signal);color:var(--signal)}
+.network-page .nk-graph-mode-switch{display:flex;gap:6px;margin-left:auto}
+
+.network-page .nk-graph-status{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:var(--r-xs);
+  background:var(--surface-2);border:1px solid var(--line-strong);
+  font-family:var(--font-mono);font-size:12px;
+}
+
+.network-page .nk-graph-main{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:18px;align-items:start;
+}
+.network-page .nk-graph-primary{min-width:0}
+.network-page .nk-graph-canvas-wrap{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+.network-page .nk-graph-hud{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.network-page .nk-graph-hud-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.network-page .nk-graph-stage{
+  position:relative;width:100%;height:450px;border-radius:var(--r-sm);
+  border:1.5px solid var(--line-strong);background:var(--surface-solid);
+  overflow:hidden;touch-action:none;cursor:grab;user-select:none;
+}
+.network-page .nk-graph-stage:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.network-page .nk-graph-stage.is-panning{cursor:grabbing}
+.network-page #nk-graph-svg{display:block;width:100%;height:100%}
+
+/* SVG 边样式（四种线型 + 高亮与悬停状态） */
+.network-page .nk-gedge-line{
+  stroke:var(--line-strong);stroke-width:1.9;transition:stroke var(--dur-1),stroke-width var(--dur-1),opacity var(--dur-1);
+}
+.network-page .nk-gedge--contains .nk-gedge-line{stroke:var(--c-algebra)}
+.network-page .nk-gedge--related .nk-gedge-line{stroke:var(--text-3)}
+.network-page .nk-gedge--applies_to .nk-gedge-line{stroke:var(--accent)}
+.network-page .nk-gedge.is-highlight .nk-gedge-line,
+.network-page .nk-gedge.is-hover .nk-gedge-line{
+  stroke:var(--signal);stroke-width:2.7;
+}
+.network-page .nk-gedge-tag-bg{
+  fill:var(--surface-solid);stroke:var(--line-strong);stroke-width:1;
+}
+.network-page .nk-gedge-tag{
+  font-family:var(--font-mono);font-size:10px;font-weight:700;fill:var(--text-2);
+  pointer-events:none;
+}
+.network-page .nk-gedge.is-highlight .nk-gedge-tag-bg,
+.network-page .nk-gedge.is-hover .nk-gedge-tag-bg{stroke:var(--signal)}
+.network-page .nk-gedge.is-highlight .nk-gedge-tag,
+.network-page .nk-gedge.is-hover .nk-gedge-tag{fill:var(--signal)}
+
+/* SVG 节点样式（4.0 精密工业矩形 + 状态符号与高对比边框） */
+.network-page .nk-gnode{cursor:pointer}
+.network-page .nk-gnode:focus{outline:none}
+.network-page .nk-gnode-shadow{fill:var(--line-strong);opacity:.9}
+.network-page .nk-gnode-box{
+  fill:var(--surface-solid);stroke:var(--line-strong);stroke-width:1.5;
+  transition:stroke var(--dur-1),fill var(--dur-1);
+}
+.network-page .nk-gnode:hover .nk-gnode-box,
+.network-page .nk-gnode:focus-visible .nk-gnode-box{
+  stroke:var(--accent);stroke-width:2;
+}
+.network-page .nk-gnode.is-selected .nk-gnode-box{
+  stroke:var(--signal);stroke-width:2.5;
+}
+.network-page .nk-gnode.is-selected .nk-gnode-shadow{fill:var(--signal)}
+.network-page .nk-gnode.is-focus .nk-gnode-box{fill:var(--surface)}
+.network-page .nk-gnode.is-matched .nk-gnode-box{stroke:var(--amber);stroke-width:2.2}
+.network-page .nk-gnode.is-signal-attention .nk-gnode-box{stroke:var(--signal)}
+.network-page .nk-gnode-meta{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;fill:var(--text-2);pointer-events:none;
+}
+.network-page .nk-gnode.is-signal-attention .nk-gnode-meta{fill:var(--signal)}
+.network-page .nk-gnode-title{
+  font-family:var(--font-sans);font-size:13.5px;font-weight:800;fill:var(--text);pointer-events:none;
+}
+.network-page .nk-gnode-foot{
+  font-family:var(--font-mono);font-size:10px;fill:var(--text-3);pointer-events:none;
+}
+
+.network-page .nk-graph-legend{
+  display:flex;flex-direction:column;gap:8px;padding:10px 12px;
+  border-radius:var(--r-xs);background:var(--surface);border:1px solid var(--line);
+  font-size:12px;
+}
+.network-page .nk-legend-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.network-page .nk-legend-item{display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font-weight:600}
+
+/* 同步节点检查器与列表替代视图 */
+.network-page .nk-graph-inspector{
+  display:flex;flex-direction:column;gap:14px;min-width:0;
+}
+.network-page .nk-insp-title{margin:0;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.network-page .nk-insp-metrics{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;
+  font-family:var(--font-mono);font-size:11px;color:var(--text-2);
+}
+.network-page .nk-insp-metrics span{
+  padding:2px 7px;border-radius:var(--r-xs);background:var(--surface-solid);border:1px solid var(--line);
+}
+.network-page .nk-insp-group+.nk-insp-group{margin-top:10px}
+.network-page .nk-insp-group-title{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px}
+.network-page .nk-insp-links{display:flex;flex-wrap:wrap;gap:6px}
+.network-page .nk-graph-list-fallback{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+@media (max-width:1120px){
+  .network-page .nk-graph-main{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  .network-page .nk-graph-stage{height:380px}
+  .network-page .nk-graph-mode-switch{margin-left:0;width:100%}
+  .network-page .nk-graph-mode-switch button{flex:1}
+}
+@media (max-width:540px){
+  .network-page .nk-graph-toolbar{padding:10px 12px;gap:8px}
+  .network-page .nk-graph-toolbar label{width:100%;justify-content:space-between}
+  .network-page .nk-graph-toolbar select,.network-page .nk-graph-toolbar input[type="search"]{flex:1;min-width:0;width:100%}
+  .network-page .nk-graph-rel-checks label{width:auto}
+}
+
+/* ==========================================================================
+   Phase 2.2 教材本地 PDF 阅读器与章节页码标签（严格限定 .network-page 内）
+   ========================================================================== */
+
+.network-page .nk-badge.is-pdf{
+  background:var(--accent-soft);border-color:var(--accent);color:var(--accent);
+}
+.network-page .nk-page-tag{
+  display:inline-flex;align-items:center;padding:1px 6px;border-radius:var(--r-xs);
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;flex-shrink:0;
+  background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text-2);
+}
+
+.network-page .nk-pdf-panel{
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  border:1.5px solid var(--line-strong);box-shadow:var(--hard-shadow-sm);
+  scroll-margin-top:76px;scroll-margin-bottom:84px;
+}
+.network-page .nk-pdf-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.network-page .nk-pdf-head h3{margin:4px 0 0;font-size:16px;font-weight:900;overflow-wrap:anywhere}
+
+.network-page .nk-pdf-controls{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:var(--r-xs);background:var(--surface-2);border:1px solid var(--line-strong);
+}
+.network-page .nk-pdf-controls label{
+  display:inline-flex;align-items:center;gap:6px;margin:0;
+  font-family:var(--font-mono);font-size:12px;color:var(--text-2);
+}
+.network-page .nk-pdf-controls input[type="number"]{
+  margin-top:0;height:32px;width:90px;min-width:72px;padding:0 8px;
+}
+
+.network-page .nk-pdf-workspace{
+  display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start;min-width:0;
+}
+.network-page .nk-pdf-toc{
+  display:flex;flex-direction:column;max-height:660px;overflow-y:auto;padding:10px;
+  border-radius:var(--r-xs);background:var(--surface);border:1px solid var(--line-strong);
+  min-width:0;
+}
+.network-page .nk-pdf-toc-item{
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;
+  width:100%;padding:7px 9px;text-align:left;border-radius:var(--r-xs);
+  background:var(--surface-solid);border:1px solid var(--line);
+  margin-left:calc(var(--depth,0) * 10px);
+  width:calc(100% - var(--depth,0) * 10px);
+  color:var(--text);font-size:12.5px;font-weight:700;
+}
+.network-page .nk-pdf-toc-item:hover{border-color:var(--accent)}
+.network-page .nk-pdf-toc-item.selected{
+  border-color:var(--signal);box-shadow:2px 2px 0 var(--signal);
+}
+.network-page .nk-pdf-toc-main{display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.network-page .nk-pdf-toc-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px}
+
+.network-page .nk-pdf-stage{
+  min-width:0;border-radius:var(--r-xs);border:1.5px solid var(--line-strong);
+  background:var(--surface-solid);overflow:hidden;
+}
+.network-page .nk-pdf-frame{
+  display:block;width:100%;height:660px;border:0;background:#ffffff;
+}
+.network-page .nk-pdf-frame.is-tall{height:82vh;min-height:680px}
+
+.network-page .nk-pdf-mobile-card{
+  display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--surface);
+  scroll-margin-top:76px;scroll-margin-bottom:92px;
+}
+.network-page .nk-pdf-mobile-card h4{margin:2px 0 0;font-size:17px;font-weight:900;overflow-wrap:anywhere}
+.network-page .nk-pdf-mobile-target{margin:0;font-size:14.5px;color:var(--text)}
+
+@media (max-width:980px){
+  .network-page .nk-pdf-workspace{grid-template-columns:minmax(0,1fr)}
+  .network-page .nk-pdf-toc{max-height:240px}
+}
+@media (max-width:540px){
+  .network-page .nk-tree-row{flex-wrap:wrap;margin-left:calc(var(--depth,0) * 8px)}
+  .network-page .nk-tree-select{flex:1 1 180px;flex-wrap:wrap}
+  .network-page .nk-pdf-controls label{width:100%;justify-content:space-between}
+  .network-page .nk-pdf-controls input[type="number"]{width:100px;max-width:45%}
+  .network-page .nk-pdf-frame{height:480px}
+}
+
+/* ==========================================================================
+   Phase 2.3 五级掌握评估、前置知识检查与章节自学讲义直读样式
+   ========================================================================== */
+
+.network-page .rich{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;
+}
+.network-page .rich .katex-display{
+  max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:6px 0;
+}
+.network-page .rich pre{
+  max-width:100%;overflow-x:auto;padding:10px 12px;border-radius:var(--r-xs);
+  background:var(--code-bg);border:1px solid var(--line);font-family:var(--font-mono);font-size:12.5px;
+}
+
+/* 五级掌握状态徽标（Paper / Noir 双主题高对比语义标识） */
+.network-page .nk-mastery-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-xs);
+  font-family:var(--font-mono);font-size:11px;font-weight:700;line-height:1.35;
+  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text-2);
+  white-space:nowrap;flex-shrink:0;
+}
+.network-page .nk-mastery-badge.is-unlearned{
+  background:var(--surface-2);border-color:var(--line-strong);color:var(--text-2);
+}
+.network-page .nk-mastery-badge.is-learning{
+  background:var(--warn-soft);border-color:var(--amber);color:var(--text);
+}
+.network-page .nk-mastery-badge.is-needs_review{
+  background:var(--signal-soft);border-color:var(--signal);color:var(--text);
+  box-shadow:1.5px 1.5px 0 var(--signal);
+}
+.network-page .nk-mastery-badge.is-basic{
+  background:var(--accent-soft);border-color:var(--accent);color:var(--text);
+}
+.network-page .nk-mastery-badge.is-proficient{
+  background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--text);
+  box-shadow:1.5px 1.5px 0 var(--accent);
+}
+
+/* 图谱 SVG 节点五级掌握状态描边（不覆盖选中态） */
+.network-page .nk-gnode:not(.is-selected).is-mastery-unlearned .nk-gnode-box{
+  stroke:var(--line-strong);stroke-dasharray:4 2;
+}
+.network-page .nk-gnode:not(.is-selected).is-mastery-learning .nk-gnode-box{
+  stroke:var(--amber);stroke-width:1.8;
+}
+.network-page .nk-gnode:not(.is-selected).is-mastery-needs_review .nk-gnode-box{
+  stroke:var(--signal);stroke-width:2;
+}
+.network-page .nk-gnode.is-mastery-needs_review .nk-gnode-meta{fill:var(--signal)}
+.network-page .nk-gnode:not(.is-selected).is-mastery-basic .nk-gnode-box{
+  stroke:var(--accent);stroke-width:1.8;
+}
+.network-page .nk-gnode:not(.is-selected).is-mastery-proficient .nk-gnode-box{
+  stroke:var(--accent);stroke-width:2.2;
+}
+.network-page .nk-gnode.is-mastery-proficient .nk-gnode-meta{fill:var(--accent)}
+
+/* 章节自学讲义直读面板 */
+.network-page .nk-lecture-panel{
+  display:flex;flex-direction:column;gap:14px;padding:16px;min-width:0;
+  border:1.5px solid var(--line-strong);border-radius:var(--r-sm);
+  background:var(--surface);box-shadow:var(--hard-shadow-sm);
+  scroll-margin-top:76px;scroll-margin-bottom:84px;
+}
+.network-page .nk-lecture-empty{
+  padding:18px;border:1.5px dashed var(--line-strong);border-radius:var(--r-xs);
+  background:var(--surface-solid);color:var(--text-2);font-size:13.5px;line-height:1.65;
+}
+.network-page .nk-lecture-subgrid{
+  display:flex;flex-wrap:wrap;gap:6px;min-width:0;
+}
+.network-page .nk-subsec-jump{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r-xs);
+  border:1px solid var(--line-strong);background:var(--surface-solid);color:var(--text);
+  font-size:12.5px;font-weight:700;cursor:pointer;text-align:left;max-width:100%;overflow-wrap:anywhere;
+}
+.network-page .nk-subsec-jump:hover{border-color:var(--accent)}
+.network-page .nk-sec-prereq-hint{
+  display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:var(--r-xs);
+  border:1px solid var(--amber);background:var(--warn-soft);color:var(--text);font-size:13px;
+}
+.network-page .nk-sec-prereq-top{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+}
+.network-page .nk-lecture-stack{
+  display:flex;flex-direction:column;gap:14px;min-width:0;
+}
+.network-page .nk-lecture-card{
+  display:flex;flex-direction:column;gap:12px;padding:14px;min-width:0;
+  border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface-solid);
+}
+.network-page .nk-lecture-card-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.network-page .nk-lecture-title{
+  margin:4px 0 0;font-size:16.5px;font-weight:900;overflow-wrap:anywhere;
+}
+.network-page .nk-lecture-sections{
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+}
+.network-page .nk-lecture-block{
+  display:flex;flex-direction:column;gap:6px;min-width:0;
+}
+.network-page .nk-lecture-block h5{
+  margin:0;padding-left:8px;border-left:3px solid var(--accent);
+  font-size:13.5px;font-weight:800;color:var(--text);
+}
+.network-page .nk-lecture-items{
+  display:flex;flex-direction:column;gap:8px;min-width:0;
+}
+.network-page .nk-lecture-item-card{
+  padding:10px 12px;border-radius:var(--r-xs);border:1px solid var(--line);
+  background:var(--surface);min-width:0;overflow-wrap:anywhere;font-size:13.5px;line-height:1.65;
+}
+.network-page .nk-lecture-pitfall{
+  border-left:3px solid var(--signal);background:var(--signal-soft);
+}
+.network-page .nk-example-details{
+  border:1px solid var(--line-strong);border-radius:var(--r-xs);
+  background:var(--surface-2);overflow:hidden;min-width:0;
+}
+.network-page .nk-example-details > summary{
+  padding:9px 12px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--text);
+  list-style-position:inside;overflow-wrap:anywhere;
+}
+.network-page .nk-example-details > summary [data-rich],
+.network-page .nk-example-details > summary .rich,
+.network-page .nk-example-details > summary p{
+  display:inline;margin:0;
+}
+.network-page .nk-example-details > summary:hover{background:var(--surface)}
+.network-page .nk-example-body{
+  padding:10px 12px;border-top:1px dashed var(--line);background:var(--surface-solid);
+  font-size:13.5px;line-height:1.65;overflow-wrap:anywhere;
+}
+
+/* 节点详情前置知识检查与五级掌握评估面板 */
+.network-page .nk-prereq-panel,
+.network-page .nk-mastery-panel,
+.network-page .nk-node-content{
+  display:flex;flex-direction:column;gap:10px;padding:12px;min-width:0;
+  border-radius:var(--r-xs);border:1px solid var(--line-strong);background:var(--surface);
+  scroll-margin-top:76px;scroll-margin-bottom:84px;
+}
+.network-page .nk-prereq-row{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:var(--r-xs);border:1px solid var(--line);
+  background:var(--surface-solid);min-width:0;
+}
+.network-page .nk-prereq-row.is-recommend{
+  border-color:var(--amber);background:var(--warn-soft);
+}
+.network-page .nk-mastery-summary{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.network-page .nk-mastery-reasons{
+  margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--text-2);
+}
+.network-page .nk-mastery-conflict{
+  padding:9px 11px;border-radius:var(--r-xs);border:1.5px solid var(--signal);
+  background:var(--signal-soft);color:var(--text);font-size:13px;line-height:1.55;
+}
+.network-page .nk-mastery-manual-form{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;
+  padding-top:10px;border-top:1px dashed var(--line);
+}
+.network-page .nk-mastery-manual-form label{
+  display:flex;flex-direction:column;gap:4px;margin:0;font-size:12px;color:var(--text-2);
+  flex:1 1 180px;min-width:0;
+}
+.network-page .nk-mastery-manual-form select,
+.network-page .nk-mastery-manual-form input{margin-top:0;width:100%;min-width:0}
+
+/* 第 6 标签页：掌握与薄弱分析统计总览 */
+.network-page .nk-mastery-stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;min-width:0;
+}
+.network-page .nk-stat-card{
+  display:flex;flex-direction:column;gap:6px;padding:12px;text-align:left;min-width:0;
+  border:1.5px solid var(--line-strong);border-radius:var(--r-xs);
+  background:var(--surface-solid);color:var(--text);cursor:pointer;
+  box-shadow:var(--hard-shadow-sm);transition:border-color var(--dur-1),transform var(--dur-1);
+}
+.network-page .nk-stat-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.network-page .nk-stat-card.is-selected{
+  border-color:var(--signal);box-shadow:2px 2px 0 var(--signal);background:var(--surface);
+}
+.network-page .nk-stat-top{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.network-page .nk-stat-num{
+  font-family:var(--font-mono);font-size:22px;font-weight:900;line-height:1.1;color:var(--text);
+}
+.network-page .nk-mastery-bar{
+  height:6px;width:100%;border-radius:99px;overflow:hidden;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.network-page .nk-mastery-bar > span{
+  display:block;height:100%;background:var(--accent);
+}
+.network-page .nk-stat-card[data-analysis-level="unlearned"] .nk-mastery-bar > span{background:var(--text-3)}
+.network-page .nk-stat-card[data-analysis-level="learning"] .nk-mastery-bar > span{background:var(--amber)}
+.network-page .nk-stat-card[data-analysis-level="needs_review"] .nk-mastery-bar > span{background:var(--signal)}
+.network-page .nk-stat-card[data-analysis-level="basic"] .nk-mastery-bar > span,
+.network-page .nk-stat-card[data-analysis-level="proficient"] .nk-mastery-bar > span{background:var(--accent)}
+
+.network-page .nk-weak-list,
+.network-page .nk-bottleneck-list,
+.network-page .nk-analysis-level-list{
+  display:flex;flex-direction:column;gap:8px;min-width:0;
+}
+
+@media (max-width:540px){
+  .network-page .nk-lecture-panel{padding:11px}
+  .network-page .nk-lecture-card{padding:11px}
+  .network-page .nk-mastery-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .network-page .nk-mastery-manual-form label{flex:1 1 100%}
+}
+
+/* ==========================================================================
+   方案 A 信息架构瘦身与 Phase 2.4 学习路径规划 + 学习轨迹与变化趋势
+   ========================================================================== */
+
+.network-page .nk-topbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-width:0;
+}
+.network-page .nk-topbar .nk-tabs{flex:1 1 auto;min-width:0}
+.network-page .nk-manage-btn{
+  height:40px;padding:0 14px;border-radius:var(--r-sm);font-size:13px;font-weight:700;
+  color:var(--text-2);background:var(--surface);border:1.5px solid var(--line-strong);
+  box-shadow:var(--hard-shadow-sm);white-space:nowrap;
+  transition:background var(--dur-1),color var(--dur-1),border-color var(--dur-1);
+}
+.network-page .nk-manage-btn:hover{color:var(--text);background:var(--surface-solid)}
+.network-page .nk-manage-btn.active{
+  color:var(--surface-solid);background:var(--text);border-color:var(--line-strong);
+  box-shadow:inset 0 -2px 0 var(--signal);
+}
+[data-theme="noir"] .network-page .nk-manage-btn.active{color:var(--accent-ink);background:var(--accent)}
+
+.network-page .nk-subpills{
+  display:inline-flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%;
+  padding:4px;border-radius:var(--r-sm);background:var(--surface-2);
+  border:1px solid var(--line-strong);
+}
+.network-page .nk-subpills button{
+  height:32px;padding:0 13px;border-radius:var(--r-xs);font-size:12.5px;font-weight:700;
+  color:var(--text-2);background:transparent;border:1px solid transparent;
+  transition:background var(--dur-1),color var(--dur-1),border-color var(--dur-1);
+}
+.network-page .nk-subpills button:hover{color:var(--text);background:var(--surface)}
+.network-page .nk-subpills button.active{
+  background:var(--surface-solid);color:var(--text);border-color:var(--line-strong);
+  box-shadow:var(--hard-shadow-sm);
+}
+
+/* 教材体系瘦身：顶部紧凑选书胶囊 + 两栏（目录树 + 讲义/PDF/折叠维护） */
+.network-page .nk-book-switcher{padding:10px 12px}
+.network-page .nk-book-pills{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.network-page .nk-book-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:var(--r-sm);
+  border:1.5px solid var(--line-strong);background:var(--surface);max-width:100%;min-width:0;
+}
+.network-page .nk-book-chip.selected{
+  background:var(--surface-solid);border-color:var(--signal);box-shadow:2px 2px 0 var(--signal);
+}
+.network-page .nk-book-chip-btn{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:3px 6px;
+  text-align:left;font-size:13px;font-weight:700;color:var(--text);min-width:0;
+}
+.network-page .nk-book-chip-title{overflow-wrap:anywhere}
+
+.network-page .nk-grid-study{
+  display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:18px;align-items:start;
+}
+.network-page .nk-tb-toc-col{min-width:0}
+.network-page .nk-tb-main-col{min-width:0;gap:14px}
+.network-page .nk-toc-scroll{max-height:72vh;overflow-y:auto;padding-right:4px}
+.network-page .nk-tb-sec-hero{padding:12px 14px}
+
+.network-page .nk-manage-drawer{padding:12px 14px}
+.network-page .nk-manage-summary{
+  cursor:pointer;font-size:13.5px;font-weight:700;color:var(--text-2);
+  list-style-position:inside;
+}
+.network-page .nk-manage-drawer[open] .nk-manage-summary{margin-bottom:12px;color:var(--text)}
+
+/* Phase 2.4 学习路径规划与执行界面 */
+.network-page .nk-path-selector-pills{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0}
+.network-page .nk-path-omitted-box{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;
+  padding:9px 12px;border-radius:var(--r-xs);border:1px dashed var(--accent);
+  background:var(--accent-soft);font-size:12.5px;color:var(--text);
+}
+.network-page .nk-path-progress{display:flex;flex-direction:column;gap:6px;min-width:0}
+.network-page .nk-path-progress-meta{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  font-size:13px;color:var(--text-2);
+}
+.network-page .nk-path-paused-banner{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+}
+.network-page .nk-path-step{
+  display:flex;flex-direction:column;gap:8px;padding:12px 14px;min-width:0;
+  border-radius:var(--r-sm);border:1.5px solid var(--line-strong);background:var(--surface-solid);
+}
+.network-page .nk-path-step.is-next{
+  border-color:var(--signal);box-shadow:3px 3px 0 var(--signal);
+}
+.network-page .nk-path-step.is-completed{
+  background:var(--surface);border-color:var(--accent);
+}
+.network-page .nk-path-step.is-skipped{
+  opacity:0.78;border-style:dashed;background:var(--surface-2);
+}
+.network-page .nk-path-step-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0;
+}
+.network-page .nk-path-step-warn{
+  padding:7px 10px;border-radius:var(--r-xs);border:1px solid var(--amber);
+  background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.5;
+}
+.network-page .nk-path-basic-hint{
+  padding:6px 10px;border-radius:var(--r-xs);border:1px dashed var(--line-strong);
+  background:var(--surface-2);font-size:12px;color:var(--text-2);
+}
+
+/* Phase 2.4 学习轨迹与趋势 */
+.network-page .nk-node-first-learned{
+  display:flex;flex-direction:column;gap:4px;font-size:13px;
+}
+.network-page .nk-trend-kpis{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;min-width:0;
+}
+.network-page .nk-kpi-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;min-width:0}
+.network-page .nk-trend-svg{
+  display:block;width:100%;height:auto;max-height:240px;
+  border-radius:var(--r-xs);border:1px solid var(--line);background:var(--surface-solid);
+}
+.network-page .nk-trend-table-scroll{overflow-x:auto;margin-top:8px;max-width:100%}
+.network-page .nk-trend-table{
+  width:100%;border-collapse:collapse;font-size:12px;font-family:var(--font-mono);
+}
+.network-page .nk-trend-table th,
+.network-page .nk-trend-table td{
+  padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;
+}
+.network-page .nk-traj-times{
+  display:flex;flex-wrap:wrap;gap:12px;
+}
+
+@media (max-width:960px){
+  .network-page .nk-grid-study{grid-template-columns:minmax(0,1fr)}
+  .network-page .nk-toc-scroll{max-height:280px}
+}
+@media (max-width:540px){
+  .network-page .nk-topbar{flex-direction:column;align-items:stretch}
+  .network-page .nk-manage-btn{width:100%}
+  .network-page .nk-trend-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .network-page .nk-book-chip{width:100%;justify-content:space-between}
+}
+
+/* ==========================================================================
+   Phase 3（A + C）：学习日常闭环 × 离线内置 PDF.js 直读 × 增量云同步 UI
+   ========================================================================== */
+
+.home-path-slot{min-width:0}
+.home-path-panel{display:flex;flex-direction:column;gap:10px;min-width:0}
+.home-path-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}
+.home-path-top h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.home-path-bar{height:8px;margin-top:0}
+.home-path-meta{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;
+  font-size:12px;color:var(--text-2);font-family:var(--font-mono);
+}
+.home-path-next{
+  display:flex;flex-direction:column;gap:3px;padding:9px 11px;
+  border-radius:var(--r-xs);border:1px dashed var(--line-strong);
+  background:var(--surface-2);min-width:0;
+}
+.home-path-next strong{font-size:13.5px;color:var(--text);overflow-wrap:anywhere}
+
+.network-page .nk-example-actions{
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;
+  margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);
+}
+
+.rk-recommend-box{
+  display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;padding:10px 12px;
+  border-radius:var(--r-xs);border:1px dashed var(--accent);background:var(--accent-soft);min-width:0;
+}
+.rk-recommend-head{font-size:12.5px;color:var(--text)}
+.rk-recommend-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.rk-rec-chip{
+  display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:6px 10px;text-align:left;max-width:100%;white-space:normal;
+}
+.rk-rec-name{font-size:12.5px;font-weight:800}
+.rk-rec-reason{font-size:11px;color:var(--text-2);font-weight:500;overflow-wrap:anywhere}
+
+.review-weak-advice,
+.review-weak-banner{
+  margin-bottom:14px;padding:10px 13px;border-radius:var(--r-sm);
+  border:1.5px solid var(--signal);background:var(--surface-solid);
+  box-shadow:var(--hard-shadow-sm);min-width:0;max-width:100%;
+}
+.nk-weak-advice-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-width:0;
+}
+.nk-weak-advice-text{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px;flex:1 1 220px;
+  font-size:13px;color:var(--text);min-width:0;overflow-wrap:anywhere;word-break:break-word;
+}
+.review-weak-advice .nk-mini-btn,
+.review-weak-banner .nk-mini-btn{
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;height:auto;
+}
+.question-card,
+.question-card h3,
+.question-card .excerpt,
+#detail-body h2{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;
+}
+
+/* 离线内置 PDF.js Canvas 页内阅读器（移动端自适应宽度，放大时仅内部滚动，绝不外溢） */
+.nk-pdf-canvas-shell{display:flex;flex-direction:column;width:100%;min-width:0}
+.nk-pdf-canvas-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface);
+}
+.nk-pdf-page-meta,
+.nk-pdf-zoom-label{
+  font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-2);
+  padding:0 4px;white-space:nowrap;
+}
+.nk-pdf-canvas-wrap{
+  width:100%;max-width:100%;min-height:280px;max-height:70vh;overflow:auto;
+  padding:8px;text-align:center;background:#e4e1d8;-webkit-overflow-scrolling:touch;
+}
+.nk-pdf-canvas-wrap.is-tall{max-height:84vh}
+[data-theme="noir"] .nk-pdf-canvas-wrap{background:#1b1e1c}
+#tb-pdf-canvas{
+  display:inline-block;margin:0 auto;background:#fff;
+  border:1px solid rgba(0,0,0,.15);box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+.knowledge-cloud-box{
+  margin:12px 0;padding:12px 14px;border-radius:var(--r-sm);
+  border:1.5px dashed var(--line-strong);background:var(--surface);min-width:0;
+}
+.editor-preview .katex-display,
+#edit-preview .katex-display{
+  max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;
+}
+
+

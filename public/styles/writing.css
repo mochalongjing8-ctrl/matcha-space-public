@@ -1,0 +1,83 @@
+/* The writing keyboard stays with its field in the existing paper / noir editor. */
+.write-actions{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.write-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;font-size:14px;font-weight:700;width:auto;height:auto;min-height:42px;margin:0;border-radius:var(--r-sm)}
+.write-actions .write-entry{background:var(--accent);color:var(--accent-ink)}
+.write-actions .lab-entry{background:none;color:var(--text-2);font-size:13px}
+.write-actions button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.write-actions svg{width:17px;height:17px}
+#edit-form .form-grid:has(.wp-field){grid-template-columns:minmax(0,1fr)}
+.wp-field{min-width:0;max-width:100%;container-type:inline-size;margin:12px 0}
+.wp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px}
+.wp-head label,#matcha-lab .wp-head label,.ed-group .wp-head label{margin:0;font-weight:650;line-height:1.45}
+.wp-field>textarea{margin-top:4px;font:400 15px/1.65 var(--font-sans)}
+.wp-field>textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.wp-head .wp-open,#matcha-lab .wp-head .wp-open{
+ display:inline-flex;flex:none;align-items:center;gap:6px;font:600 13px/1.5 var(--font-sans);color:var(--accent);padding:5px 9px;
+ min-height:32px;border-radius:var(--r-sm);background:var(--accent-soft);border:1px solid transparent
+}
+.wp-head .wp-open:is([aria-expanded=true],:hover),#matcha-lab .wp-open[aria-expanded=true]{border-color:var(--accent)}
+.write-pad{background:var(--surface-2);padding:9px 11px 8px;margin-top:6px;border:1px solid var(--line);border-radius:var(--r-md);font:500 14px/1.4 var(--font-sans)}
+.wp-row,.wp-actions,.wp-template,.wp-template span{display:flex;align-items:center;gap:4px}
+.wp-row{margin-bottom:9px;flex-wrap:wrap;gap:2px}
+.wp-keys,.wp-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.write-pad button,#matcha-lab .write-pad button{background:transparent;border:0;min-height:32px;color:var(--text-2);padding:4px 8px;font:600 13px/1.35 var(--font-sans);touch-action:manipulation;border-radius:var(--r-sm);white-space:nowrap}
+.write-pad .wp-keys button,#matcha-lab .write-pad .wp-keys button{font-size:15px;padding:4px 1px;border:1px solid var(--line);background:var(--surface-solid);color:var(--text);box-shadow:0 1.5px 0 var(--line);min-height:40px}
+.write-pad .wp-code,#matcha-lab .write-pad .wp-code{grid-template-columns:repeat(4,minmax(0,1fr))}
+.write-pad .wp-code button,#matcha-lab .write-pad .wp-code button{font-family:var(--font-mono)}
+.write-pad button:is(:hover,[aria-pressed=true]),#matcha-lab .write-pad button:is(:hover,[aria-pressed=true]){background:var(--accent-soft);color:var(--accent)}
+.write-pad :is([data-pad=insert],[data-pad=auto][aria-pressed=true],button:active),#matcha-lab .write-pad :is([data-pad=insert],[data-pad=auto][aria-pressed=true],button:active){background:var(--accent);color:var(--accent-ink)}
+.wp-actions{margin-top:8px;justify-content:space-between}
+.wp-status{flex:1;color:var(--text-2);font-size:12px;text-align:center}
+.wp-template{flex-wrap:wrap;margin-bottom:8px}
+.wp-template strong{margin-right:auto;color:var(--accent)}
+.wp-template span{font-size:13px}
+.wp-slots{grid-template-columns:repeat(var(--wp-cols),minmax(0,1fr))}
+.wp-slots input,#matcha-lab .wp-slots input,.wp-slots textarea{font-size:16px;margin:0;line-height:1.4;padding:8px 6px;font-weight:400;border:1px solid var(--line);text-align:center}
+.wp-slots textarea{text-align:left;font-family:var(--font-mono)}
+.wp-matrix{border-inline:2px solid var(--text);padding:5px 8px;border-radius:5px}
+.wp-render{background:var(--surface-solid);max-height:140px;overflow:auto;margin-top:9px;line-height:1.65;padding:9px 12px;font-size:15px;border-radius:var(--r-sm);border-left:3px solid var(--accent)}
+.wp-slots+.wp-render{text-align:center}
+.wp-render pre{margin:0}
+.wp-render .katex{white-space:nowrap}
+#edit-form .editor-bottom{z-index:2}
+@container (max-width:440px){
+ .wp-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .write-pad{padding:8px}
+ .wp-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+ .write-pad .wp-row button,#matcha-lab .write-pad .wp-row button{padding:4px 0;font-size:12px}
+ .write-pad .wp-row button{min-height:36px}
+ .wp-keys button{font-size:14px}
+ .wp-template strong{flex-basis:100%}
+ .wp-template span{gap:0}
+ .wp-template button{padding-inline:6px}
+}
+@media(max-width:800px){
+ .write-actions button{padding-inline:9px;gap:6px}
+ .write-actions .lab-entry{font-size:12px}
+ .wp-field>textarea{font-size:16px;max-height:165px}
+ .wp-field .wp-head label{font-size:12px}
+ .wp-open svg{display:none}
+ .editor-layout .ed-group{min-width:0}
+ .wp-field{scroll-margin-bottom:80px}
+}
+
+.wp-numbers{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:9px}
+.write-pad .wp-numbers button,#matcha-lab .write-pad .wp-numbers button{padding:0;min-height:36px;background:var(--surface-solid);color:var(--text);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);font:600 16px/1.3 var(--font-mono)}
+.wp-numbers button:last-child{grid-column:span 2}
+.write-pad .wp-numbers button:hover,#matcha-lab .write-pad .wp-numbers button:hover{background:var(--accent-soft)}
+.wp-slots .wp-current,#matcha-lab .wp-slots .wp-current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.wp-template button[data-pad=native]{order:1}
+.wp-template button[data-pad=cancel]{order:2}
+.wp-template button:disabled{opacity:.45}
+.wp-field:has(.write-pad)>.wp-head label{color:var(--accent)}
+.wp-head .wp-open:disabled{display:none}
+#matcha-lab .wp-field .wp-slots textarea{text-align:left}
+#matcha-lab .wp-field .wp-slots input{margin:0;text-align:center;padding:7px 1px}
+@container(max-width:375px){
+ .wp-numbers{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .wp-numbers button:last-child{grid-column:span 1}
+ .wp-template button,#matcha-lab .wp-template button{padding:2px 4px}
+ .wp-template span button{min-width:25px}
+ .wp-template button[data-pad=native]{margin-left:auto}
+}
+
