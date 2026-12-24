@@ -1,0 +1,26 @@
+name: Expand verified public source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  expand:
+    if: github.repository == 'mochalongjing8-ctrl/matcha-space-public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify, expand and commit public snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'd3215e67373cbb235fee05af4d09ac405a82ee1938f960817d02891cf8d68aa9  matcha-space-source.zip' | sha256sum --check
+          temp=$(mktemp -d)
+          unzip -q matcha-space-source.zip -d "$temp"
+          cp -a "$temp/matcha-space-public/." .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md .gitignore package.json public scripts tests cloud-config.example.json supabase.sql supabase-knowledge-sync.sql
+          git diff --cached --quiet && exit 0
+          git commit -m 'Expand sanitized source snapshot into browsable files'
+          git push origin HEAD:main
